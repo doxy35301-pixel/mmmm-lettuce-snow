@@ -4,30 +4,37 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    spicetify-nix = {
-      url = "github:gerg-l/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    chaotic.url = "github:chaotic-cx/nyx";
+    quadra.url = "github:QuadraHQ/quadra";
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
+    laminix = {
+      url = "github:jackboykin/laminix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, lanzaboote, chaotic, nix-flatpak, ... }@inputs: {
+  outputs = { nixpkgs, lanzaboote, quadra, laminix, chaotic, nixcord, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
+
       modules = [
         ./hosts/nixos/configuration.nix
         lanzaboote.nixosModules.lanzaboote
+        laminix.nixosModules.default
         chaotic.nixosModules.default
-        nix-flatpak.nixosModules.nix-flatpak
+        nixcord.nixosModules.nixcord
       ];
     };
   };

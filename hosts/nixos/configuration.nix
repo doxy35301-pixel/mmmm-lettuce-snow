@@ -10,5 +10,6 @@
   );
 
   documentation.enable = false;
+
   system.stateVersion = "25.11";
 }

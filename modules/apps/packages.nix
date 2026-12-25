@@ -1,26 +1,16 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
-  services.flatpak = {
-    enable = true;
-    uninstallUnmanaged = true;
-
-    remotes = [
-      {
-        name = "flathub";
-        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-      }
-    ];
-
-    packages = [
-      { appId = "org.vinegarhq.Sober"; origin = "flathub"; }
-    ];
-  };
+  programs.nix-ld.enable = true;
 
   environment.systemPackages = with pkgs; [
     telegram-desktop vlc qbittorrent
-    prismlauncher protonplus kid3
-    git curl wget kdotool sassc
-    fastfetch imagemagick ffmpeg mesa-demos cpu-x
+    prismlauncher protonplus kid3 protonup-qt
+    git curl wget kdotool sassc libva-utils
+    fetch imagemagick ffmpeg mesa-demos cpu-x mangohud
+    gpu-screen-recorder-ui
+    opencode-desktop
+    inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.quadra
+    adwaita-icon-theme
   ];
 }

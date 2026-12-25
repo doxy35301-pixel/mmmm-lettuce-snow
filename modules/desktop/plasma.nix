@@ -10,6 +10,7 @@
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager.defaultSession = "plasma";
+  programs.kde-pim.enable = false;
 
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     elisa
@@ -21,4 +22,6 @@
 
   systemd.services.systemd-suspend.environment.SYSTEMD_SLEEP_FREEZE_USER_SESSIONS = "false";
   systemd.services.systemd-hibernate.environment.SYSTEMD_SLEEP_FREEZE_USER_SESSIONS = "false";
+
+  environment.laminix.enable = true;
 }

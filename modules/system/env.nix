@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   environment.sessionVariables = {
@@ -10,5 +10,9 @@
     __GL_GSYNC_ALLOWED = "1";
     __GL_VRR_ALLOWED = "1";
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+
+    # Enable DLSS, Reflex, and NVAPI in Proton/Wine for RTX 4070
+    PROTON_ENABLE_NVAPI = "1";
+    PROTON_HIDE_NVIDIA_GPU = "0";
   };
 }
